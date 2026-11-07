@@ -685,19 +685,23 @@ body.light-mode .soft-skill-item span {
   font-size: 0.9rem;
 }
 
-/* CERTIFICATES */
+/* ===== PERBAIKAN TAMPILAN GRID SERTIFIKAT ===== */
 .certificates-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 2rem;
+  align-items: start; /* Agar kartu tidak stretch vertikal */
 }
 
 .certificate-card {
   background: var(--bg-card);
-  padding: 1rem;
+  padding: 1.5rem;
   border-radius: 12px;
   text-align: center;
   transition: all 0.3s;
+  height: 100%; /* Pastikan tinggi sama */
+  display: flex;
+  flex-direction: column;
 }
 
 .certificate-card:hover {
@@ -707,11 +711,12 @@ body.light-mode .soft-skill-item span {
 
 .certificate-card img {
   width: 100%;
-  height: 250px;
-  object-fit: cover;
+  height: 250px; /* Tinggi tetap untuk semua thumbnail */
+  object-fit: cover; /* Potong gambar agar proporsional */
   border-radius: 8px;
   cursor: pointer;
   transition: transform 0.3s;
+  margin-bottom: 1rem;
 }
 
 .certificate-card img:hover {
@@ -719,9 +724,11 @@ body.light-mode .soft-skill-item span {
 }
 
 .certificate-card p {
-  margin-top: 1rem;
+  margin-top: auto; /* Dorong teks ke bawah agar rata */
   font-weight: 500;
   font-size: 0.95rem;
+  color: var(--text-primary);
+  line-height: 1.4;
 }
 
 /* CONTACT */
