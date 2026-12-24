@@ -181,7 +181,7 @@ const projectsData = [
     subtitle: "(Family Book)",
     category: "uiux",
     role: "UI/UX Designer",
-    context: "PBL Smt 3-4",
+    context: "PBL Smt 1",
     icon: "fa-tshirt",
     shortDesc: "Merancang antarmuka dan pengalaman pengguna untuk aplikasi Laundry Family.",
     tags: ["Canva", "UI Design"],
@@ -202,7 +202,7 @@ const projectsData = [
     name: "E-Konter App",
     category: "uiux",
     role: "UI/UX Designer",
-    context: "PBL Smt 3-4",
+    context: "PBL Smt 2",
     icon: "fa-store",
     shortDesc: "Merancang antarmuka, wireframe, dan riset pengguna untuk aplikasi E-Konter.",
     tags: ["Figma", "Wireframing", "User Research"],
@@ -224,7 +224,7 @@ const projectsData = [
     name: "SI-KUNIR App",
     category: "qa",
     role: "Tester",
-    context: "PBL Smt 3-4",
+    context: "PBL Smt 3",
     icon: "fa-vial",
     shortDesc: "Melakukan pengujian fitur, identifikasi bug, dan memastikan kualitas performa aplikasi.",
     tags: ["Testing", "QA", "Bug Tracking"],
@@ -259,9 +259,10 @@ const projectsData = [
     ],
     technologies: ["Figma", "Mobile Design", "Healthcare UI", "Prototyping"],
     links: {
+      showcase: "https://pameran-jti.polije.ac.id/pameran/product/428/pos-care",
       showcase: "https://pameran-jti.polije.ac.id/pameran/product/428/pos-care"
     }
-  },
+  }, 
   {
     id: 5,
     name: "SIP — Sistem Informasi Posyandu",
@@ -282,8 +283,7 @@ const projectsData = [
     ],
     technologies: ["Web Development", "UI/UX Design", "Database", "Community Service"],
     links: {
-      website: "https://sippolije.project2025.id/",
-      showcase: "https://pameran-jti.polije.ac.id/product/591/poscare-posyandu-desa-bagor-wetan"
+      website: "https://sippolije.project2025.id/"
     }
   },
   {
@@ -293,14 +293,14 @@ const projectsData = [
     role: "Game Developer",
     context: "Team Project",
     icon: "fa-gamepad",
-    shortDesc: "Game edukasi puzzle bertema smart farming dengan sistem lock/unlock level.",
+    shortDesc: "Game edukasi puzzle bertema smart farming.",
     tags: ["Godot 4", "GDScript", "Puzzle Game"],
-    overview: "Agri-Defender adalah game edukasi puzzle bertema smart farming yang dibangun dengan Godot Engine. Game ini mengajarkan konsep pertanian modern melalui gameplay yang menyenangkan dengan sistem lock/unlock level.",
+    overview: "Agri-Defender adalah game edukasi puzzle bertema smart farming. Game ini mengajarkan konsep pertanian modern melalui gameplay yang menyenangkan.",
     responsibilities: [
-      "Pengembangan gameplay dan mekanik puzzle",
-      "Implementasi sistem lock/unlock level",
-      "Desain level dan balancing difficulty",
-      "Kolaborasi tim dalam pengembangan aset game"
+      "Merancang dan mengimplementasikan UI Menu utama game",
+      "Membuat SplashScreen dengan animasi transisi",
+      "Mengembangkan sistem navigasi antar scene (menu → game → pause)",
+      "Mengintegrasikan UI dengan GDScript dan Godot Engine"
     ],
     technologies: ["Godot 4", "GDScript", "Game Design", "Puzzle Mechanics"],
     links: {
@@ -316,12 +316,9 @@ const projectsData = [
     icon: "fa-rocket",
     shortDesc: "Game berbasis Godot dengan storytelling, tutorial interaktif, dan mekanik fragile platform.",
     tags: ["Godot", "GDScript", "Game Dev"],
-    overview: "Rise adalah game berbasis Godot Engine yang mengusung fitur storytelling mendalam, tutorial interaktif, mekanik fragile platform yang menantang, serta skin menu yang dapat dikustomisasi.",
+    overview: "RISE! adalah game 2D vertical platformer tentang Nara, petualang muda yang mencari berlian di kastil kuno. Saat sistem pertahanan kastil aktif, Nara harus terus naik, menghindari rintangan, dan mencapai puncak untuk melarikan diri",
     responsibilities: [
-      "Pengembangan mekanik fragile platform",
-      "Implementasi sistem storytelling",
-      "Desain tutorial interaktif",
-      "Pembuatan skin menu dan customisasi karakter"
+      "Menambahkan music dan soundtrack ke dalam game"
     ],
     technologies: ["Godot Engine", "GDScript", "Game Design", "Storytelling"],
     links: {
