@@ -64,7 +64,7 @@
     <div class="container">
       <h2 class="section-title">About Me</h2>
       <p class="section-description">
-        I am a 4th-semester Informatics Engineering student with a strong interest in software development, UI/UX Design, and Web Development. I have foundational skills in PHP, HTML, CSS, and Java, and I continuously enhance my abilities through hands-on projects and self-directed learning. With a cumulative GPA of 3.63, I am recognized as a disciplined and responsible individual capable of working effectively both independently and in teams. I am always open to new challenges and experiences to further develop my professional skills.
+        I am a 5th-semester Informatics Engineering student with a strong interest in software development, UI/UX Design, and Web Development. I have foundational skills in PHP, HTML, CSS, and Java, and I continuously enhance my abilities through hands-on projects and self-directed learning. With a cumulative GPA of 3.63, I am recognized as a disciplined and responsible individual capable of working effectively both independently and in teams. I am always open to new challenges and experiences to further develop my professional skills.
       </p>
     </div>
   </section>
@@ -79,7 +79,7 @@
           <div class="education-content">
             <h3>D4 in Informatics Engineering</h3>
             <p class="education-institution">State Polytechnic of Jember - PSDKU Nganjuk Campus 3</p>
-            <p class="education-period">2024 - Present (Semester 4)</p>
+            <p class="education-period">2024 - Present (Semester 5)</p>
             <p class="education-desc">Cumulative GPA: 3.63</p>
           </div>
         </div>
@@ -168,43 +168,66 @@
   </section>
 
   <!-- PROJECTS SECTION -->
-  <section class="section" id="proyek">
-    <div class="container">
-      <h2 class="section-title">Projects</h2>
-      <div class="projects-grid">
-        <div class="project-card" onclick="openProjectModal(0)">
-          <div class="project-icon"><i class="fas fa-tshirt"></i></div>
-          <h3>UI/UX Designer | Laundry Family App (Project-Based Learning)</h3>
-          <p>Responsible for designing the interface and user experience for the Laundry Family application.</p>
-          <div class="project-tags"><span class="tag">Canva</span><span class="tag">UI Design</span></div>
-          <button class="btn-view">View Details <i class="fas fa-arrow-right"></i></button>
-        </div>
+<section class="section" id="proyek">
+  <div class="container">
+    <h2 class="section-title">Projects</h2>
+    <p class="section-description">
+      A collection of my work across UI/UX Design, Quality Assurance, and Game Development.
+    </p>
 
-        <div class="project-card" onclick="openProjectModal(1)">
-          <div class="project-icon"><i class="fas fa-store"></i></div>
-          <h3>UI/UX Designer | E-Konter App (Project-Based Learning)</h3>
-          <p>Responsible for designing the interface and user experience for the E-Konter application.</p>
-          <div class="project-tags"><span class="tag">Figma</span><span class="tag">Wireframing</span><span class="tag">User Research</span></div>
-          <button class="btn-view">View Details <i class="fas fa-arrow-right"></i></button>
-        </div>
+    <!-- Filter Buttons -->
+    <div class="filter-container">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="uiux">UI/UX & Design</button>
+      <button class="filter-btn" data-filter="qa">QA & Testing</button>
+      <button class="filter-btn" data-filter="game">Game Dev</button>
+    </div>
 
-        <div class="project-card" onclick="openProjectModal(2)">
-          <div class="project-icon"><i class="fas fa-vial"></i></div>
-          <h3>Tester | SI-KUNIR App (Project-Based Learning)</h3>
-          <p>Conducted feature testing to ensure optimal functionality, identified bugs, and helped improve application quality and performance.</p>
-          <div class="project-tags"><span class="tag">Testing</span><span class="tag">QA</span><span class="tag">Bug Tracking</span></div>
-          <button class="btn-view">View Details <i class="fas fa-arrow-right"></i></button>
-        </div>
+    <!-- Projects Grid (di-render via JavaScript) -->
+    <div class="projects-grid" id="projectsGrid"></div>
+  </div>
+</section>
 
-        <div class="project-card" onclick="openProjectModal(3)">
-          <div class="project-icon"><i class="fas fa-heartbeat"></i></div>
-          <h3>UI/UX Designer | posCare App (Project-Based Learning)</h3>
-          <p>Responsible for designing the interface and user experience for the posCare healthcare application.</p>
-          <div class="project-tags"><span class="tag">Figma</span><span class="tag">Mobile Design</span></div>
-          <button class="btn-view">View Details <i class="fas fa-arrow-right"></i></button>
+<!-- PROJECT DETAIL MODAL -->
+<div id="projectModal" class="modal project-modal" onclick="closeProjectModal(event)">
+  <div class="modal-content-wrapper" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeProjectModal()">&times;</button>
+    <div class="modal-body">
+
+      <div class="modal-header">
+        <div class="modal-icon" id="modalIcon"></div>
+        <div class="modal-title-group">
+          <h2 id="projectTitle">Project Title</h2>
+          <div class="modal-badges">
+            <span class="badge badge-role" id="modalRole">Role</span>
+            <span class="badge badge-context" id="modalContext">Context</span>
+          </div>
         </div>
       </div>
+
+      <div class="modal-section">
+        <h3>Overview</h3>
+        <p id="projectOverview"></p>
+      </div>
+
+      <div class="modal-section">
+        <h3>My Role & Responsibilities</h3>
+        <ul id="projectResponsibilities"></ul>
+      </div>
+
+      <div class="modal-section">
+        <h3>Tools & Tech Stack</h3>
+        <div class="tech-stack" id="projectTech"></div>
+      </div>
+
+      <div class="modal-section" id="projectLinksSection">
+        <h3>Links</h3>
+        <div class="project-links" id="projectLinks"></div>
+      </div>
+
     </div>
+  </div>
+</div>
   </section>
 
   <!-- EXPERIENCE SECTION -->

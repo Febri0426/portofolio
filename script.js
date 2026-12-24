@@ -1,7 +1,6 @@
-// Theme Toggle
+// ==================== THEME TOGGLE ====================
 function toggleTheme() {
   document.body.classList.toggle('light-mode');
-  const btn = document.querySelector('.theme-toggle');
   const icon = document.getElementById('themeIcon');
   if (document.body.classList.contains('light-mode')) {
     icon.classList.remove('fa-sun'); icon.classList.add('fa-moon');
@@ -21,6 +20,7 @@ window.addEventListener('load', () => {
   }
 });
 
+// ==================== MOBILE MENU ====================
 function toggleMobileMenu() {
   const navMenu = document.getElementById('navMenu');
   const mobileToggle = document.getElementById('mobileToggle');
@@ -37,6 +37,7 @@ document.querySelectorAll('.nav-link').forEach(link => {
   });
 });
 
+// ==================== SMOOTH SCROLL ====================
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   anchor.addEventListener('click', function (e) {
     e.preventDefault();
@@ -50,36 +51,28 @@ function scrollToSection(id) {
   if (target) window.scrollTo({ top: target.offsetTop - 70, behavior: 'smooth' });
 }
 
-// ✅ KODE BARU (GANTI DENGAN INI)
+// ==================== CERTIFICATE MODAL (support 2-page) ====================
 function openModal(thumbnail) {
   const modal = document.getElementById('modal');
   const card = thumbnail.closest('.certificate-card');
   let images = [];
   
-  // Cek apakah sertifikat ini punya data-images (2 halaman)
   if (card && card.dataset.images) {
-    try {
-      images = JSON.parse(card.dataset.images);
-    } catch(e) {
-      images = [thumbnail.src];
-    }
+    try { images = JSON.parse(card.dataset.images); }
+    catch(e) { images = [thumbnail.src]; }
   } else {
-    images = [thumbnail.src]; // Fallback untuk sertifikat 1 halaman
+    images = [thumbnail.src];
   }
 
-  // Sembunyikan gambar single lama
   document.getElementById('modal-img').style.display = 'none';
   
-  // Buat/ambil container gallery
   let gallery = document.getElementById('modal-gallery');
   if (!gallery) {
     gallery = document.createElement('div');
     gallery.id = 'modal-gallery';
-    gallery.className = 'modal-gallery';
     modal.appendChild(gallery);
   }
   
-  // Isi gallery dengan gambar
   gallery.innerHTML = '';
   images.forEach(src => {
     const img = document.createElement('img');
@@ -88,7 +81,6 @@ function openModal(thumbnail) {
     gallery.appendChild(img);
   });
 
-  // Tampilkan modal
   modal.style.display = 'block';
   document.body.style.overflow = 'hidden';
 }
@@ -100,6 +92,7 @@ function closeModal(event) {
   }
 }
 
+// ==================== NAVBAR SCROLL & ACTIVE NAV ====================
 window.addEventListener('scroll', () => {
   const navbar = document.querySelector('.navbar');
   navbar.classList.toggle('scrolled', window.scrollY > 50);
@@ -119,6 +112,7 @@ function updateActiveNav() {
   });
 }
 
+// ==================== SCROLL ANIMATION ====================
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
@@ -138,6 +132,7 @@ document.querySelectorAll('.skill-item').forEach(item => {
   item.addEventListener('mouseleave', () => { if(window.innerWidth > 768) item.style.transform = 'translateY(0) scale(1)'; });
 });
 
+// ==================== KEYBOARD HANDLER ====================
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     if(document.getElementById('modal').style.display === 'block') closeModal();
@@ -148,11 +143,13 @@ document.addEventListener('keydown', (e) => {
 
 document.getElementById('modal-img').addEventListener('click', e => e.stopPropagation());
 
+// ==================== IMAGE LOADING ====================
 document.querySelectorAll('img').forEach(img => {
   img.addEventListener('load', function() { this.style.opacity = '1'; });
   img.style.opacity = '0'; img.style.transition = 'opacity 0.3s';
 });
 
+// ==================== TOUCH EVENTS ====================
 let touchStartY = 0, touchEndY = 0;
 document.addEventListener('touchstart', e => { touchStartY = e.changedTouches[0].screenY; }, {passive: true});
 document.addEventListener('touchend', e => {
@@ -160,6 +157,7 @@ document.addEventListener('touchend', e => {
   if (touchStartY - touchEndY < -100 && document.getElementById('navMenu').classList.contains('active')) toggleMobileMenu();
 }, {passive: true});
 
+// ==================== RIPPLE EFFECT ====================
 document.querySelectorAll('.btn').forEach(btn => {
   btn.addEventListener('click', function(e) {
     const ripple = document.createElement('span');
@@ -175,122 +173,247 @@ const style = document.createElement('style');
 style.textContent = `.btn{position:relative;overflow:hidden;} .ripple{animation:ripple 0.6s ease-out;} @keyframes ripple{to{transform:scale(4);opacity:0;}}`;
 document.head.appendChild(style);
 
-/* ===== PROJECT MODAL DATA (ENGLISH) ===== */
+// ==================== PROJECTS DATA (7 PROJECTS) ====================
 const projectsData = [
   {
-    title: "UI/UX Designer | Laundry Family App",
-    role: "UI/UX Designer - Project-Based Learning",
-    date: "2024",
-    team: "Team Project",
-    description: "Laundry Family is a digital platform designed to help users easily track and manage laundry orders. The project focuses on usability and an optimized user experience.",
+    id: 1,
+    name: "Laundry Family App",
+    subtitle: "(Family Book)",
+    category: "uiux",
+    role: "UI/UX Designer",
+    context: "PBL Smt 3-4",
+    icon: "fa-tshirt",
+    shortDesc: "Merancang antarmuka dan pengalaman pengguna untuk aplikasi Laundry Family.",
+    tags: ["Canva", "UI Design"],
+    overview: "Laundry Family (Family Book) adalah aplikasi digital yang dirancang untuk memudahkan pengguna dalam mengelola layanan laundry. Proyek ini merupakan bagian dari Project Based Learning (PBL) pada semester 3-4.",
     responsibilities: [
-      "Conducted user research to understand target audience needs",
-      "Created wireframes and application user flows",
-      "Designed visual interfaces & mockups using Canva",
-      "Developed interactive prototypes for presentation & testing",
-      "Performed usability testing and design iterations"
+      "Melakukan riset pengguna untuk memahami kebutuhan target audience",
+      "Merancang visual interface & mockup menggunakan Canva",
+      "Menyusun prototype interaktif untuk presentasi & testing",
+      "Melakukan usability testing dan iterasi desain"
     ],
-    technologies: ["Canva", "UI/UX Basics", "Wireframing", "User Research", "Prototyping"],
-    images: ["proyek1-screen1.jpg", "proyek1-screen2.jpg", "proyek1-screen3.jpg", "proyek1-screen4.jpg"],
-    liveLink: "#", githubLink: "#"
+    technologies: ["Canva", "UI Design", "Prototyping", "User Research"],
+    links: {
+      showcase: "https://pameran-jti.polije.ac.id/pameran/product/106/famly-book"
+    }
   },
   {
-    title: "UI/UX Designer | E-Konter App",
-    role: "UI/UX Designer - Project-Based Learning",
-    date: "2025",
-    team: "Team Project",
-    description: "E-Konter is a digital solution for managing pulse counters and payments. Designed to simplify income and expense reporting for small business owners.",
+    id: 2,
+    name: "E-Konter App",
+    category: "uiux",
+    role: "UI/UX Designer",
+    context: "PBL Smt 3-4",
+    icon: "fa-store",
+    shortDesc: "Merancang antarmuka, wireframe, dan riset pengguna untuk aplikasi E-Konter.",
+    tags: ["Figma", "Wireframing", "User Research"],
+    overview: "E-Konter adalah solusi digital untuk manajemen konter pulsa dan pembayaran. Dirancang untuk memudahkan pengguna dalam mencatat laporan pemasukan dan pengeluaran.",
     responsibilities: [
-      "Analyzed business and user requirements",
-      "Designed clean and professional interfaces",
-      "Built a design system for consistency",
-      "Prototyped core features",
-      "Collaborated with developers for implementation"
+      "Analisis kebutuhan bisnis dan user",
+      "Desain interface yang clean dan profesional",
+      "Pembuatan design system untuk konsistensi",
+      "Prototyping fitur-fitur utama",
+      "Kolaborasi dengan developer untuk implementasi"
     ],
     technologies: ["Figma", "Wireframing", "User Research", "Design System"],
-    images: Array.from({length: 10}, (_, i) => `proyek2-screen${i+1}.jpg`),
-    liveLink: "#", githubLink: "#"
+    links: {
+      showcase: "https://pameran-jti.polije.ac.id/product/239/e-konter"
+    }
   },
   {
-    title: "Tester | SI-KUNIR App",
-    role: "Quality Assurance Tester - Project-Based Learning",
-    date: "2025",
-    team: "Team Project",
-    description: "SI-KUNIR is an information system application that required comprehensive testing to ensure optimal quality and performance before release.",
+    id: 3,
+    name: "SI-KUNIR App",
+    category: "qa",
+    role: "Tester",
+    context: "PBL Smt 3-4",
+    icon: "fa-vial",
+    shortDesc: "Melakukan pengujian fitur, identifikasi bug, dan memastikan kualitas performa aplikasi.",
+    tags: ["Testing", "QA", "Bug Tracking"],
+    overview: "SI-KUNIR adalah aplikasi sistem informasi yang memerlukan pengujian menyeluruh untuk memastikan kualitas dan kinerja yang optimal sebelum dirilis.",
     responsibilities: [
-      "Created test plans and test cases",
-      "Conducted functional testing",
-      "Identified and documented bugs",
-      "Performed regression testing",
-      "Collaborated with developers for bug fixes",
-      "Conducted User Acceptance Testing (UAT)"
+      "Membuat test plan dan test case",
+      "Melakukan functional testing",
+      "Menemukan dan mendokumentasikan bug",
+      "Melakukan regression testing",
+      "Bekerjasama dengan developer untuk perbaikan bug",
+      "Melakukan User Acceptance Testing (UAT)"
     ],
     technologies: ["Manual Testing", "Bug Tracking", "Test Cases", "QA"],
-    images: ["proyek3-screen1.jpg", "proyek3-screen2.jpg", "proyek3-screen3.jpg"],
-    liveLink: "#", githubLink: "#"
+    links: {}
   },
   {
-    title: "UI/UX Designer | posCare App",
-    role: "UI/UX Designer - Project-Based Learning",
-    date: "2025",
-    team: "Team Project",
-    description: "posCare is a community health center (posyandu) app designed to help cadres record toddler and elderly data, while enabling parents to monitor child development. Focuses on accessibility and user comfort.",
+    id: 4,
+    name: "posCare",
+    category: "uiux",
+    role: "UI/UX Designer",
+    context: "PBL Smt 3-4",
+    icon: "fa-heartbeat",
+    shortDesc: "Pengembangan awal aplikasi layanan kesehatan posCare pada semester 3-4.",
+    tags: ["Figma", "UI/UX", "System Flow"],
+    overview: "posCare adalah aplikasi posyandu yang dirancang untuk memudahkan kader dalam mencatat data balita dan lansia, serta memudahkan orang tua dalam memantau perkembangan balita. Proyek ini merupakan pengembangan awal pada semester 3-4 yang kemudian berlanjut ke implementasi pengabdian masyarakat (SIP) pada semester 5.",
     responsibilities: [
-      "Researched posyandu application requirements",
-      "Designed a calming and trustworthy UI",
-      "Mapped user journeys for various scenarios",
-      "Conducted testing and design validation"
+      "Riset tentang kebutuhan aplikasi posyandu",
+      "Desain user interface yang calming dan trustworthy",
+      "Pembuatan user journey untuk berbagai skenario",
+      "Desain fitur booking dan pencatatan data",
+      "Testing dan validasi desain"
     ],
     technologies: ["Figma", "Mobile Design", "Healthcare UI", "Prototyping"],
-    images: Array.from({length: 14}, (_, i) => `proyek4-screen${i+1}.jpg`),
-    liveLink: "#", githubLink: "#"
+    links: {
+      showcase: "https://pameran-jti.polije.ac.id/pameran/product/428/pos-care"
+    }
+  },
+  {
+    id: 5,
+    name: "SIP — Sistem Informasi Posyandu",
+    subtitle: "(posCare Lanjutan)",
+    category: "uiux",
+    role: "UI/UX Designer & Developer",
+    context: "Pengabdian Masyarakat Smt 5",
+    icon: "fa-hands-helping",
+    shortDesc: "Pengembangan lanjutan posCare untuk kegiatan pengabdian masyarakat bersama dosen.",
+    tags: ["Web System", "Posyandu", "Community Service"],
+    overview: "SIP (Sistem Informasi Posyandu) adalah pengembangan lanjutan dari posCare yang diimplementasikan dalam kegiatan pengabdian masyarakat bersama dosen. Sistem ini digunakan untuk layanan Posyandu, termasuk Posyandu Desa Bagor Wetan, dengan fitur yang lebih lengkap dan siap pakai di lapangan.",
+    responsibilities: [
+      "Pengembangan fitur berbasis kebutuhan lapangan",
+      "Implementasi sistem informasi posyandu",
+      "Kolaborasi dengan dosen dan masyarakat",
+      "Testing dan deployment sistem",
+      "Dokumentasi dan pelatihan pengguna"
+    ],
+    technologies: ["Web Development", "UI/UX Design", "Database", "Community Service"],
+    links: {
+      website: "https://sippolije.project2025.id/",
+      showcase: "https://pameran-jti.polije.ac.id/product/591/poscare-posyandu-desa-bagor-wetan"
+    }
+  },
+  {
+    id: 6,
+    name: "Agri-Defender: Smart Farming",
+    category: "game",
+    role: "Game Developer",
+    context: "Team Project",
+    icon: "fa-gamepad",
+    shortDesc: "Game edukasi puzzle bertema smart farming dengan sistem lock/unlock level.",
+    tags: ["Godot 4", "GDScript", "Puzzle Game"],
+    overview: "Agri-Defender adalah game edukasi puzzle bertema smart farming yang dibangun dengan Godot Engine. Game ini mengajarkan konsep pertanian modern melalui gameplay yang menyenangkan dengan sistem lock/unlock level.",
+    responsibilities: [
+      "Pengembangan gameplay dan mekanik puzzle",
+      "Implementasi sistem lock/unlock level",
+      "Desain level dan balancing difficulty",
+      "Kolaborasi tim dalam pengembangan aset game"
+    ],
+    technologies: ["Godot 4", "GDScript", "Game Design", "Puzzle Mechanics"],
+    links: {
+      github: "https://github.com/elsa127/agri-defender-game"
+    }
+  },
+  {
+    id: 7,
+    name: "Rise",
+    category: "game",
+    role: "Game Developer",
+    context: "Team Project",
+    icon: "fa-rocket",
+    shortDesc: "Game berbasis Godot dengan storytelling, tutorial interaktif, dan mekanik fragile platform.",
+    tags: ["Godot", "GDScript", "Game Dev"],
+    overview: "Rise adalah game berbasis Godot Engine yang mengusung fitur storytelling mendalam, tutorial interaktif, mekanik fragile platform yang menantang, serta skin menu yang dapat dikustomisasi.",
+    responsibilities: [
+      "Pengembangan mekanik fragile platform",
+      "Implementasi sistem storytelling",
+      "Desain tutorial interaktif",
+      "Pembuatan skin menu dan customisasi karakter"
+    ],
+    technologies: ["Godot Engine", "GDScript", "Game Design", "Storytelling"],
+    links: {
+      github: "https://github.com/elsa127/rise"
+    }
   }
 ];
 
-let currentImageIndex = 0;
+// ==================== RENDER PROJECTS ====================
+function renderProjects(filter = 'all') {
+  const grid = document.getElementById('projectsGrid');
+  grid.innerHTML = '';
 
-function openProjectModal(projectIndex) {
-  const modal = document.getElementById('projectModal');
-  const project = projectsData[projectIndex];
-  
-  document.getElementById('projectTitle').textContent = project.title;
-  document.getElementById('projectRole').textContent = project.role;
-  document.getElementById('projectDate').textContent = project.date;
-  document.getElementById('projectTeam').textContent = project.team;
-  document.getElementById('projectDesc').textContent = project.description;
-  
-  document.getElementById('projectResponsibilities').innerHTML = project.responsibilities.map(r => `<li>${r}</li>`).join('');
-  document.getElementById('projectTech').innerHTML = project.technologies.map(t => `<span class="tag">${t}</span>`).join('');
-  
-  const imagesContainer = document.getElementById('projectImages');
-  imagesContainer.innerHTML = '';
-  
-  if (project.images && project.images.length > 0) {
-    project.images.forEach((img, index) => {
-      const imgEl = document.createElement('img');
-      imgEl.src = img; imgEl.alt = `Screenshot ${index + 1}`;
-      imgEl.className = `project-image-slide ${index === 0 ? 'active' : ''}`;
-      imagesContainer.appendChild(imgEl);
-    });
-    imagesContainer.innerHTML += `
-      <button class="project-image-nav prev" onclick="changeImage(-1)"><i class="fas fa-chevron-left"></i></button>
-      <button class="project-image-nav next" onclick="changeImage(1)"><i class="fas fa-chevron-right"></i></button>
-      <div class="project-image-dots">${project.images.map((_, i) => `<span class="dot ${i === 0 ? 'active' : ''}" onclick="goToImage(${i})"></span>`).join('')}</div>
+  projectsData.forEach((project, index) => {
+    if (filter !== 'all' && project.category !== filter) return;
+
+    const card = document.createElement('div');
+    card.className = 'project-card';
+    card.dataset.category = project.category;
+
+    card.innerHTML = `
+      <div class="project-icon"><i class="fas ${project.icon}"></i></div>
+      <h3 class="project-name">${project.name}${project.subtitle ? `<small>${project.subtitle}</small>` : ''}</h3>
+      <div class="project-badges">
+        <span class="badge badge-role">${project.role}</span>
+        <span class="badge badge-context">${project.context}</span>
+      </div>
+      <p class="project-desc">${project.shortDesc}</p>
+      <div class="project-tags">
+        ${project.tags.map(t => `<span class="tag">${t}</span>`).join('')}
+      </div>
+      <button class="btn-view" onclick="openProjectDetail(${index})">
+        View Details <i class="fas fa-arrow-right"></i>
+      </button>
     `;
-    currentImageIndex = 0;
-  } else {
-    imagesContainer.innerHTML = '<p class="text-center py-8" style="color: var(--text-secondary)">No screenshots available</p>';
+
+    grid.appendChild(card);
+  });
+}
+
+// ==================== FILTER HANDLER ====================
+document.addEventListener('DOMContentLoaded', () => {
+  renderProjects();
+
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderProjects(btn.dataset.filter);
+    });
+  });
+});
+
+// ==================== OPEN PROJECT DETAIL MODAL ====================
+function openProjectDetail(index) {
+  const project = projectsData[index];
+  const modal = document.getElementById('projectModal');
+
+  document.getElementById('modalIcon').innerHTML = `<i class="fas ${project.icon}"></i>`;
+  document.getElementById('projectTitle').innerHTML =
+    project.name + (project.subtitle ? `<small>${project.subtitle}</small>` : '');
+  document.getElementById('modalRole').textContent = project.role;
+  document.getElementById('modalContext').textContent = project.context;
+  document.getElementById('projectOverview').textContent = project.overview;
+
+  document.getElementById('projectResponsibilities').innerHTML =
+    project.responsibilities.map(r => `<li>${r}</li>`).join('');
+
+  document.getElementById('projectTech').innerHTML =
+    project.technologies.map(t => `<span class="tag">${t}</span>`).join('');
+
+  const linksContainer = document.getElementById('projectLinks');
+  const linksSection = document.getElementById('projectLinksSection');
+  linksContainer.innerHTML = '';
+
+  if (project.links.showcase) {
+    linksContainer.innerHTML += `<a href="${project.links.showcase}" target="_blank" rel="noopener noreferrer" class="btn-showcase"><i class="fas fa-external-link-alt"></i> Exhibition Showcase ↗</a>`;
   }
-  
-  const liveLink = document.getElementById('projectLive');
-  const githubLink = document.getElementById('projectGithub');
-  liveLink.href = project.liveLink; liveLink.style.display = project.liveLink !== '#' ? 'inline-flex' : 'none';
-  githubLink.href = project.githubLink; githubLink.style.display = project.githubLink !== '#' ? 'inline-flex' : 'none';
-  
+  if (project.links.website) {
+    linksContainer.innerHTML += `<a href="${project.links.website}" target="_blank" rel="noopener noreferrer" class="btn-website"><i class="fas fa-globe"></i> Visit Website ↗</a>`;
+  }
+  if (project.links.github) {
+    linksContainer.innerHTML += `<a href="${project.links.github}" target="_blank" rel="noopener noreferrer" class="btn-github-link"><i class="fab fa-github"></i> View on GitHub ↗</a>`;
+  }
+
+  linksSection.style.display = Object.keys(project.links).length > 0 ? 'block' : 'none';
+
   modal.classList.add('active');
   document.body.style.overflow = 'hidden';
 }
 
+// ==================== CLOSE PROJECT MODAL ====================
 function closeProjectModal(event) {
   if (!event || event.target.id === 'projectModal' || event.target.classList.contains('modal-close')) {
     document.getElementById('projectModal').classList.remove('active');
@@ -298,29 +421,7 @@ function closeProjectModal(event) {
   }
 }
 
-function changeImage(direction) {
-  const slides = document.querySelectorAll('.project-image-slide');
-  const dots = document.querySelectorAll('.dot');
-  if (slides.length === 0) return;
-  slides[currentImageIndex].classList.remove('active');
-  dots[currentImageIndex].classList.remove('active');
-  currentImageIndex = (currentImageIndex + direction + slides.length) % slides.length;
-  slides[currentImageIndex].classList.add('active');
-  dots[currentImageIndex].classList.add('active');
-}
-
-function goToImage(index) {
-  const slides = document.querySelectorAll('.project-image-slide');
-  const dots = document.querySelectorAll('.dot');
-  if (slides.length === 0) return;
-  slides[currentImageIndex].classList.remove('active');
-  dots[currentImageIndex].classList.remove('active');
-  currentImageIndex = index;
-  slides[currentImageIndex].classList.add('active');
-  dots[currentImageIndex].classList.add('active');
-}
-
-/* ===== MOUSE GLOW EFFECT FOR CARDS ===== */
+// ==================== MOUSE GLOW EFFECT ====================
 document.querySelectorAll('.skill-item, .project-card, .experience-card, .certificate-card').forEach(card => {
   card.addEventListener('mousemove', (e) => {
     const rect = card.getBoundingClientRect();
@@ -331,51 +432,39 @@ document.querySelectorAll('.skill-item, .project-card, .experience-card, .certif
   });
 });
 
-/* ===== SCROLL PROGRESS BAR ===== */
+// ==================== SCROLL PROGRESS BAR ====================
 window.addEventListener('scroll', () => {
   const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
   const scrolled = (window.scrollY / windowHeight) * 100;
   document.documentElement.style.setProperty('--scroll-progress', `${scrolled}%`);
 });
 
-/* ====== STAR BACKGROUND GENERATOR ====== */
-
+// ==================== STAR BACKGROUND GENERATOR ====================
 function createStars() {
   const hero = document.querySelector('.hero');
   if (!hero) return;
   
-  // Create stars container
   const starsContainer = document.createElement('div');
   starsContainer.className = 'stars-container';
   
-  // Generate 100 stars
   const numberOfStars = 100;
   
   for (let i = 0; i < numberOfStars; i++) {
     const star = document.createElement('div');
     star.className = 'star';
     
-    // Random size
     const sizeClass = ['star-small', 'star-medium', 'star-large'][Math.floor(Math.random() * 3)];
     star.classList.add(sizeClass);
     
-    // Random position
     star.style.left = `${Math.random() * 100}%`;
     star.style.top = `${Math.random() * 100}%`;
-    
-    // Random animation duration
     star.style.setProperty('--duration', `${2 + Math.random() * 3}s`);
-    
-    // Random opacity
     star.style.setProperty('--opacity', `${0.3 + Math.random() * 0.7}`);
-    
-    // Random delay
     star.style.animationDelay = `${Math.random() * 3}s`;
     
     starsContainer.appendChild(star);
   }
   
-  // Add shooting stars (3 shooting stars)
   for (let i = 0; i < 3; i++) {
     const shootingStar = document.createElement('div');
     shootingStar.className = 'shooting-star';
@@ -385,7 +474,6 @@ function createStars() {
     starsContainer.appendChild(shootingStar);
   }
   
-  // Add constellation lines (optional - connects some stars)
   for (let i = 0; i < 5; i++) {
     const line = document.createElement('div');
     line.className = 'constellation-line';
@@ -400,10 +488,8 @@ function createStars() {
   hero.appendChild(starsContainer);
 }
 
-// Call function when page loads
 window.addEventListener('load', createStars);
 
-// Optional: Add mouse parallax effect to stars
 document.addEventListener('mousemove', (e) => {
   const stars = document.querySelectorAll('.star');
   const mouseX = e.clientX / window.innerWidth;
