@@ -260,7 +260,8 @@ const projectsData = [
     technologies: ["Figma", "Mobile Design", "Healthcare UI", "Prototyping"],
     links: {
       showcase: "https://pameran-jti.polije.ac.id/pameran/product/428/pos-care",
-      showcase: "https://pameran-jti.polije.ac.id/pameran/product/428/pos-care"
+      showcase: "https://pameran-jti.polije.ac.id/pameran/product/428/pos-care",
+      website: "https://poscare.pbltifnganjuk.com/"
     }
   }, 
   {
