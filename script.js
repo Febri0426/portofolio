@@ -258,12 +258,16 @@ const projectsData = [
       "Testing dan validasi desain"
     ],
     technologies: ["Figma", "Mobile Design", "Prototyping"],
+    documentation: [
+    { src: "Timpblposcare.jpeg", caption: "Tim PBL posCare" }
+    ],
     links: {
     showcase: "https://pameran-jti.polije.ac.id/pameran/product/428/pos-care",
     showcaseLabel: "Exhibition Showcase smt 3",
     showcase2: "https://pameran-jti.polije.ac.id/product/591/poscare-posyandu-desa-bagor-wetan",
     showcase2Label: "Exhibition Showcase smt 4",
-    website: "https://poscare.pbltifnganjuk.com/"
+    website: "https://poscare.pbltifnganjuk.com/",
+    figma: "https://www.figma.com/design/BGUz67zNfx5wLTEKnpHCsx/Untitled?t=NouVu1iNzDrXIP5U-1" 
     }
   }, 
   {
@@ -408,6 +412,9 @@ function openProjectDetail(index) {
   }
   if (project.links.github) {
     linksContainer.innerHTML += `<a href="${project.links.github}" target="_blank" rel="noopener noreferrer" class="btn-github-link"><i class="fab fa-github"></i> View on GitHub ↗</a>`;
+  }
+  if (project.links.figma) {
+  linksContainer.innerHTML += `<a href="${project.links.figma}" target="_blank" rel="noopener noreferrer" class="btn-figma"><i class="fab fa-figma"></i> Figma Prototype ↗</a>`;
   }
 
   linksSection.style.display = Object.keys(project.links).length > 0 ? 'block' : 'none';
