@@ -496,6 +496,12 @@ function openProjectDetail(index) {
   if (project.links.figma) {
   linksContainer.innerHTML += `<a href="${project.links.figma}" target="_blank" rel="noopener noreferrer" class="btn-figma"><i class="fab fa-figma"></i> Design Figma ↗</a>`;
   }
+  if (project.links.Canva) {
+  linksContainer.innerHTML += `<a href="${project.links.Canva}" target="_blank" rel="noopener noreferrer" class="btn-canva"><i class="fas fa-palette"></i> Canva Design ↗</a>`;
+}
+if (project.links.Figma) {
+  linksContainer.innerHTML += `<a href="${project.links.Figma}" target="_blank" rel="noopener noreferrer" class="btn-figma"><i class="fab fa-figma"></i> Figma Prototype ↗</a>`;
+}
 
   linksSection.style.display = Object.keys(project.links).length > 0 ? 'block' : 'none';
 

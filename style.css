@@ -2303,3 +2303,23 @@ body.light-mode .pdf-page-label {
 
 body.light-mode .gallery-item { background: #ffffff; border-color: #e2e8f0; }
 body.light-mode .gallery-item figcaption { color: #475569; border-top-color: #e2e8f0; }
+/* ==================== CANVA & FIGMA BUTTONS ==================== */
+.btn-canva {
+  background: linear-gradient(135deg, #00c4cc, #7d2ae8);
+  color: white;
+}
+
+.btn-canva:hover {
+  background: linear-gradient(135deg, #00e0e8, #9040ff);
+  transform: translateY(-2px);
+}
+
+.btn-figma {
+  background: linear-gradient(135deg, #f24e1e, #a259ff);
+  color: white;
+}
+
+.btn-figma:hover {
+  background: linear-gradient(135deg, #ff6b3d, #b87aff);
+  transform: translateY(-2px);
+}
