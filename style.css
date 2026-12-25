@@ -1901,3 +1901,11 @@ body::before {
   right: 30px;
   z-index: 10001;
 }
+
+.btn-showcase-alt {
+  background: #6366f1 !important;
+}
+
+.btn-showcase-alt:hover {
+  background: #818cf8 !important;
+}

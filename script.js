@@ -260,7 +260,7 @@ const projectsData = [
     technologies: ["Figma", "Mobile Design", "Healthcare UI", "Prototyping"],
     links: {
       showcase: "https://pameran-jti.polije.ac.id/pameran/product/428/pos-care",
-      showcase: "https://pameran-jti.polije.ac.id/pameran/product/428/pos-care",
+      showcase2: "https://pameran-jti.polije.ac.id/product/591/poscare-posyandu-desa-bagor-wetan",
       website: "https://poscare.pbltifnganjuk.com/"
     }
   }, 
@@ -394,6 +394,10 @@ function openProjectDetail(index) {
   const linksContainer = document.getElementById('projectLinks');
   const linksSection = document.getElementById('projectLinksSection');
   linksContainer.innerHTML = '';
+
+  if (project.links.showcase2) {
+    linksContainer.innerHTML += `<a href="${project.links.showcase2}" target="_blank" rel="noopener noreferrer" class="btn-showcase btn-showcase-alt"><i class="fas fa-external-link-alt"></i> Pameran SIP ↗</a>`;
+  }
 
   if (project.links.showcase) {
     linksContainer.innerHTML += `<a href="${project.links.showcase}" target="_blank" rel="noopener noreferrer" class="btn-showcase"><i class="fas fa-external-link-alt"></i> Exhibition Showcase ↗</a>`;
