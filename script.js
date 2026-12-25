@@ -193,8 +193,12 @@ const projectsData = [
       "Melakukan usability testing dan iterasi desain"
     ],
     technologies: ["Canva", "UI Design", "Prototyping", "User Research"],
+    documentation: [
+    { src: "Timfamlybook.jpeg", caption: "Tim PBL Famly Book" }
+    ],
     links: {
-      showcase: "https://pameran-jti.polije.ac.id/pameran/product/106/famly-book"
+      showcase: "https://pameran-jti.polije.ac.id/pameran/product/106/famly-book",
+      Canva: "https://canva.link/me3wbm7nqomlvqf"
     }
   },
   {
@@ -215,8 +219,12 @@ const projectsData = [
       "Kolaborasi dengan developer untuk implementasi"
     ],
     technologies: ["Figma", "Wireframing", "User Research", "Design System"],
+    documentation: [
+    { src: "Timfamlybook.jpeg", caption: "Tim PBL Famly Book" }
+    ],
     links: {
-      showcase: "https://pameran-jti.polije.ac.id/product/239/e-konter"
+      showcase: "https://pameran-jti.polije.ac.id/product/239/e-konter",
+      Figma: "https://www.figma.com/design/QySfJbTb0Ug171l3JyaFMd/Figma-basics?node-id=952-4987&t=ZQU5lP4PjFLdLNXU-1"
     }
   },
   {
@@ -289,6 +297,9 @@ const projectsData = [
       "Dokumentasi dan pelatihan pengguna"
     ],
     technologies: ["Web Development", "UI/UX Design", "Database", "Community Service"],
+    documentation: [
+    { src: "Timpengmas.jpeg", caption: "Tim Pengabdian Masyarakat" }
+    ],
     links: {
       website: "https://sippolije.project2025.id/"
     }
