@@ -7,12 +7,12 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  
   <!-- PDF.js Library -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script>
-  // Set worker untuk PDF.js
-  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  </script>
 </head>
 <body>
 
@@ -43,8 +43,8 @@
   <!-- HERO SECTION -->
   <section class="hero" id="home">
     <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-  <div class="orb orb-3"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
     <div class="hero-container">
       <div class="hero-image">
         <div class="image-placeholder"><i class="fas fa-user-circle"></i></div>
@@ -131,27 +131,11 @@
         <div class="skill-item"><div class="skill-icon"><i class="fas fa-server"></i></div><span>Laragon</span></div>
         <div class="skill-item"><div class="skill-icon"><i class="fas fa-code-branch"></i></div><span>Git & GitHub</span></div>
         <div class="skill-item"><div class="skill-icon"><i class="fas fa-laptop-code"></i></div><span>NetBeans</span></div>
-        <div class="skill-item">
-  <div class="skill-icon"><i class="fab fa-android"></i></div>
-  <span>Android Studio</span>
-</div>
-<div class="skill-item">
-  <div class="skill-icon"><i class="fas fa-gamepad"></i></div>
-  <span>Godot</span>
-</div>
-<div class="skill-item">
-  <div class="skill-icon"><i class="fas fa-flask"></i></div>
-  <span>Google Colab</span>
-</div>
-
-<div class="skill-item">
-  <div class="skill-icon"><i class="fas fa-paper-plane"></i></div>
-  <span>Postman</span>
-</div>
-<div class="skill-item">
-  <div class="skill-icon"><i class="fab fa-github"></i></div>
-  <span>GitHub</span>
-</div>
+        <div class="skill-item"><div class="skill-icon"><i class="fab fa-android"></i></div><span>Android Studio</span></div>
+        <div class="skill-item"><div class="skill-icon"><i class="fas fa-gamepad"></i></div><span>Godot</span></div>
+        <div class="skill-item"><div class="skill-icon"><i class="fas fa-flask"></i></div><span>Google Colab</span></div>
+        <div class="skill-item"><div class="skill-icon"><i class="fas fa-paper-plane"></i></div><span>Postman</span></div>
+        <div class="skill-item"><div class="skill-icon"><i class="fab fa-github"></i></div><span>GitHub</span></div>
       </div>
 
       <h3 class="skills-subtitle">Language Skills</h3>
@@ -198,66 +182,20 @@
   </section>
 
   <!-- PROJECTS SECTION -->
-<section class="section" id="proyek">
-  <div class="container">
-    <h2 class="section-title">Projects</h2>
-    <p class="section-description">
-      A collection of my work across UI/UX Design, Quality Assurance, and Game Development.
-    </p>
-
-    <!-- Filter Buttons -->
-    <div class="filter-container">
-      <button class="filter-btn active" data-filter="all">All</button>
-      <button class="filter-btn" data-filter="uiux">UI/UX & Design</button>
-      <button class="filter-btn" data-filter="qa">QA & Testing</button>
-      <button class="filter-btn" data-filter="game">Game Dev</button>
+  <section class="section" id="proyek">
+    <div class="container">
+      <h2 class="section-title">Projects</h2>
+      <p class="section-description">
+        A collection of my work across UI/UX Design, Quality Assurance, and Game Development.
+      </p>
+      <div class="filter-container">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="uiux">UI/UX & Design</button>
+        <button class="filter-btn" data-filter="qa">QA & Testing</button>
+        <button class="filter-btn" data-filter="game">Game Dev</button>
+      </div>
+      <div class="projects-grid" id="projectsGrid"></div>
     </div>
-
-    <!-- Projects Grid (di-render via JavaScript) -->
-    <div class="projects-grid" id="projectsGrid"></div>
-  </div>
-</section>
-
-<!-- PROJECT DETAIL MODAL -->
-<div id="projectModal" class="modal project-modal" onclick="closeProjectModal(event)">
-  <div class="modal-content-wrapper" onclick="event.stopPropagation()">
-    <button class="modal-close" onclick="closeProjectModal()">&times;</button>
-    <div class="modal-body">
-
-      <div class="modal-header">
-        <div class="modal-icon" id="modalIcon"></div>
-        <div class="modal-title-group">
-          <h2 id="projectTitle">Project Title</h2>
-          <div class="modal-badges">
-            <span class="badge badge-role" id="modalRole">Role</span>
-            <span class="badge badge-context" id="modalContext">Context</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="modal-section">
-        <h3>Overview</h3>
-        <p id="projectOverview"></p>
-      </div>
-
-      <div class="modal-section">
-        <h3>My Role & Responsibilities</h3>
-        <ul id="projectResponsibilities"></ul>
-      </div>
-
-      <div class="modal-section">
-        <h3>Tools & Tech Stack</h3>
-        <div class="tech-stack" id="projectTech"></div>
-      </div>
-
-      <div class="modal-section" id="projectLinksSection">
-        <h3>Links</h3>
-        <div class="project-links" id="projectLinks"></div>
-      </div>
-
-    </div>
-  </div>
-</div>
   </section>
 
   <!-- EXPERIENCE SECTION -->
@@ -285,34 +223,15 @@
   </section>
 
   <!-- CERTIFICATES SECTION -->
-<section class="section" id="sertifikat">
-  <div class="container">
-    <h2 class="section-title">Certificates</h2>
-    <p class="section-description">
-      My professional certifications and achievements.
-    </p>
-    <div class="certificates-grid" id="certificatesGrid"></div>
-  </div>
-</section>
-
-<!-- CERTIFICATE MODAL (PDF + Image) -->
-<div id="certificateModal" class="modal certificate-modal" onclick="closeCertificateModal(event)">
-  <div class="certificate-modal-wrapper" onclick="event.stopPropagation()">
-    <div class="certificate-modal-header">
-      <div class="certificate-modal-title">
-        <h3 id="certModalTitle">Certificate Title</h3>
-        <p id="certModalIssuer">Issuer</p>
-      </div>
-      <div class="certificate-modal-actions">
-        <a href="#" id="certOpenOriginal" target="_blank" rel="noopener noreferrer" class="btn-open-pdf">
-          <i class="fas fa-external-link-alt"></i> Buka File Asli ↗
-        </a>
-        <button class="modal-close" onclick="closeCertificateModal()">&times;</button>
-      </div>
+  <section class="section" id="sertifikat">
+    <div class="container">
+      <h2 class="section-title">Certificates</h2>
+      <p class="section-description">
+        My professional certifications and achievements.
+      </p>
+      <div class="certificates-grid" id="certificatesGrid"></div>
     </div>
-    <div class="certificate-modal-body" id="certificateModalBody"></div>
-  </div>
-</div>
+  </section>
 
   <!-- CONTACT SECTION -->
   <section class="section contact" id="kontak">
@@ -329,34 +248,57 @@
   <!-- FOOTER -->
   <footer class="footer"><p>&copy; 2024 Febriani Amalia Nurhasanah. All Rights Reserved.</p></footer>
 
-  <!-- MODAL CERTIFICATE -->
-  <div id="modal" class="modal" onclick="closeModal(event)">
-    <span class="close" onclick="closeModal(event)">&times;</span>
-    <img id="modal-img" class="modal-content">
-  </div>
-
-  <!-- PROJECT DETAIL MODAL -->
+  <!-- PROJECT DETAIL MODAL (SATU-SATUNYA) -->
   <div id="projectModal" class="modal project-modal" onclick="closeProjectModal(event)">
     <div class="modal-content-wrapper" onclick="event.stopPropagation()">
       <button class="modal-close" onclick="closeProjectModal()">&times;</button>
       <div class="modal-body">
-        <div class="project-images" id="projectImages"></div>
-        <div class="project-info">
-          <h2 id="projectTitle">Project Title</h2>
-          <p class="project-role" id="projectRole">Role</p>
-          <div class="project-meta">
-            <div class="meta-item"><i class="fas fa-calendar"></i><span id="projectDate">2024</span></div>
-            <div class="meta-item"><i class="fas fa-users"></i><span id="projectTeam">Team Project</span></div>
-          </div>
-          <div class="project-description"><h3>Project Overview</h3><p id="projectDesc">Description</p></div>
-          <div class="project-responsibilities"><h3>Responsibilities</h3><ul id="projectResponsibilities"></ul></div>
-          <div class="project-tech"><h3>Technologies & Tools</h3><div class="tech-stack" id="projectTech"></div></div>
-          <div class="project-links">
-            <a href="#" class="btn-live" id="projectLive" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
-            <a href="#" class="btn-github" id="projectGithub" target="_blank"><i class="fab fa-github"></i> Source Code</a>
+        <div class="modal-header">
+          <div class="modal-icon" id="modalIcon"></div>
+          <div class="modal-title-group">
+            <h2 id="projectTitle">Project Title</h2>
+            <div class="modal-badges">
+              <span class="badge badge-role" id="modalRole">Role</span>
+              <span class="badge badge-context" id="modalContext">Context</span>
+            </div>
           </div>
         </div>
+        <div class="modal-section">
+          <h3>Overview</h3>
+          <p id="projectOverview"></p>
+        </div>
+        <div class="modal-section">
+          <h3>My Role & Responsibilities</h3>
+          <ul id="projectResponsibilities"></ul>
+        </div>
+        <div class="modal-section">
+          <h3>Tools & Tech Stack</h3>
+          <div class="tech-stack" id="projectTech"></div>
+        </div>
+        <div class="modal-section" id="projectLinksSection">
+          <h3>Links</h3>
+          <div class="project-links" id="projectLinks"></div>
+        </div>
       </div>
+    </div>
+  </div>
+
+  <!-- CERTIFICATE MODAL (PDF + IMAGE) -->
+  <div id="certificateModal" class="modal certificate-modal" onclick="closeCertificateModal(event)">
+    <div class="certificate-modal-wrapper" onclick="event.stopPropagation()">
+      <div class="certificate-modal-header">
+        <div class="certificate-modal-title">
+          <h3 id="certModalTitle">Certificate Title</h3>
+          <p id="certModalIssuer">Issuer</p>
+        </div>
+        <div class="certificate-modal-actions">
+          <a href="#" id="certOpenOriginal" target="_blank" rel="noopener noreferrer" class="btn-open-pdf">
+            <i class="fas fa-external-link-alt"></i> Buka File Asli ↗
+          </a>
+          <button class="modal-close" onclick="closeCertificateModal()">&times;</button>
+        </div>
+      </div>
+      <div class="certificate-modal-body" id="certificateModalBody"></div>
     </div>
   </div>
 
