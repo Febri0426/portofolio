@@ -632,7 +632,7 @@ const certificatesData = [
     id: "panitia-pra-pkkmb",
     title: "Sertifikat Panitia Pra PKKMB 2025",
     issuer: "BEM Politeknik Negeri Jember",
-    file: "sertifikat18.jpg",
+    file: "sertifikat18.jpeg",
     type: "image"
   },
   {
