@@ -395,12 +395,11 @@ function openProjectDetail(index) {
   const linksSection = document.getElementById('projectLinksSection');
   linksContainer.innerHTML = '';
 
-  if (project.links.showcase2) {
-    linksContainer.innerHTML += `<a href="${project.links.showcase2}" target="_blank" rel="noopener noreferrer" class="btn-showcase btn-showcase-alt"><i class="fas fa-external-link-alt"></i> Pameran SIP ↗</a>`;
-  }
-
   if (project.links.showcase) {
-    linksContainer.innerHTML += `<a href="${project.links.showcase}" target="_blank" rel="noopener noreferrer" class="btn-showcase"><i class="fas fa-external-link-alt"></i> Exhibition Showcase ↗</a>`;
+    linksContainer.innerHTML += `<a href="${project.links.showcase}" target="_blank" rel="noopener noreferrer" class="btn-showcase"><i class="fas fa-external-link-alt"></i> Exhibition Showcase smt 3 ↗</a>`;
+  }
+  if (project.links.showcase2) {
+    linksContainer.innerHTML += `<a href="${project.links.showcase2}" target="_blank" rel="noopener noreferrer" class="btn-showcase btn-showcase-alt"><i class="fas fa-external-link-alt"></i> Exhibition Showcase smt 4 ↗</a>`;
   }
   if (project.links.website) {
     linksContainer.innerHTML += `<a href="${project.links.website}" target="_blank" rel="noopener noreferrer" class="btn-website"><i class="fas fa-globe"></i> Visit Website ↗</a>`;
