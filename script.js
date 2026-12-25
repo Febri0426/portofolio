@@ -379,6 +379,73 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
+// ==================== OBSERVE ANIMASI SCROLL ====================
+function observeElements() {
+  document.querySelectorAll('.section, .skill-item, .project-card, .experience-card, .certificate-card').forEach(el => {
+    if (!el.dataset.observed) {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(30px)';
+      el.style.transition = 'all 0.6s ease';
+      observer.observe(el);
+      el.dataset.observed = 'true';
+    }
+  });
+}
+
+// ==================== RENDER GALLERY (FOTO TIM) ====================
+function renderGallery(items, containerId, sectionId) {
+  const section = document.getElementById(sectionId);
+  const container = document.getElementById(containerId);
+  if (!section || !container) return;  // ← pengaman, tidak error kalau HTML belum ada
+
+  container.innerHTML = '';
+
+  if (items && items.length > 0) {
+    items.forEach(item => {
+      const figure = document.createElement('figure');
+      figure.className = 'gallery-item';
+      const safeCaption = (item.caption || '').replace(/'/g, "\\'");
+      figure.innerHTML = `
+        <img src="${item.src}" alt="${item.caption}" 
+             loading="lazy"
+             onclick="openImageLightbox('${item.src}', '${safeCaption}')"
+             onerror="this.parentElement.style.display='none'">
+        <figcaption>
+          <i class="fas fa-image"></i> ${item.caption}
+        </figcaption>
+      `;
+      container.appendChild(figure);
+    });
+    section.style.display = 'block';
+  } else {
+    section.style.display = 'none';  // ← otomatis sembunyikan kalau tidak ada foto
+  }
+}
+
+// ==================== IMAGE LIGHTBOX (KLIK FOTO = BESAR) ====================
+function openImageLightbox(src, caption) {
+  const old = document.getElementById('imageLightbox');
+  if (old) old.remove();
+
+  const lightbox = document.createElement('div');
+  lightbox.id = 'imageLightbox';
+  lightbox.className = 'image-lightbox active';
+  lightbox.innerHTML = `
+    <button class="lightbox-close" onclick="closeImageLightbox()">&times;</button>
+    <div class="lightbox-content" onclick="event.stopPropagation()">
+      <img src="${src}" alt="${caption}">
+      <p class="lightbox-caption">${caption}</p>
+    </div>
+  `;
+  lightbox.onclick = closeImageLightbox;
+  document.body.appendChild(lightbox);
+}
+
+function closeImageLightbox() {
+  const lightbox = document.getElementById('imageLightbox');
+  if (lightbox) lightbox.remove();
+}
+
 // ==================== OPEN PROJECT DETAIL MODAL ====================
 function openProjectDetail(index) {
   const project = projectsData[index];
@@ -396,7 +463,7 @@ function openProjectDetail(index) {
 
   document.getElementById('projectTech').innerHTML =
     project.technologies.map(t => `<span class="tag">${t}</span>`).join('');
-    
+
   renderGallery(project.documentation, 'projectDocs', 'projectDocsSection');
 
   const linksContainer = document.getElementById('projectLinks');
