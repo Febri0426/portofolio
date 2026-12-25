@@ -257,11 +257,13 @@ const projectsData = [
       "Desain fitur booking dan pencatatan data",
       "Testing dan validasi desain"
     ],
-    technologies: ["Figma", "Mobile Design", "Healthcare UI", "Prototyping"],
+    technologies: ["Figma", "Mobile Design", "Prototyping"],
     links: {
-      showcase: "https://pameran-jti.polije.ac.id/pameran/product/428/pos-care",
-      showcase2: "https://pameran-jti.polije.ac.id/product/591/poscare-posyandu-desa-bagor-wetan",
-      website: "https://poscare.pbltifnganjuk.com/"
+    showcase: "https://pameran-jti.polije.ac.id/pameran/product/428/pos-care",
+    showcaseLabel: "Exhibition Showcase smt 3",
+    showcase2: "https://pameran-jti.polije.ac.id/product/591/poscare-posyandu-desa-bagor-wetan",
+    showcase2Label: "Exhibition Showcase smt 4",
+    website: "https://poscare.pbltifnganjuk.com/"
     }
   }, 
   {
@@ -396,10 +398,10 @@ function openProjectDetail(index) {
   linksContainer.innerHTML = '';
 
   if (project.links.showcase) {
-    linksContainer.innerHTML += `<a href="${project.links.showcase}" target="_blank" rel="noopener noreferrer" class="btn-showcase"><i class="fas fa-external-link-alt"></i> Exhibition Showcase smt 3 ↗</a>`;
+    linksContainer.innerHTML += `<a href="${project.links.showcase}" target="_blank" rel="noopener noreferrer" class="btn-showcase"><i class="fas fa-external-link-alt"></i> Exhibition Showcase↗</a>`;
   }
   if (project.links.showcase2) {
-    linksContainer.innerHTML += `<a href="${project.links.showcase2}" target="_blank" rel="noopener noreferrer" class="btn-showcase btn-showcase-alt"><i class="fas fa-external-link-alt"></i> Exhibition Showcase smt 4 ↗</a>`;
+    linksContainer.innerHTML += `<a href="${project.links.showcase2}" target="_blank" rel="noopener noreferrer" class="btn-showcase btn-showcase-alt"><i class="fas fa-external-link-alt"></i> Exhibition Showcase↗</a>`;
   }
   if (project.links.website) {
     linksContainer.innerHTML += `<a href="${project.links.website}" target="_blank" rel="noopener noreferrer" class="btn-website"><i class="fas fa-globe"></i> Visit Website ↗</a>`;
