@@ -661,45 +661,68 @@ const certificatesData = [
   }
 ];
 
-/* ==================== RENDER CERTIFICATES GRID ==================== */
-function renderCertificates() {
+// ==================== RENDER CERTIFICATES (AUTO-THUMBNAIL PDF) ====================
+async function renderCertificates() {
   const grid = document.getElementById('certificatesGrid');
   if (!grid) return;
-  
   grid.innerHTML = '';
-  
-  certificatesData.forEach(cert => {
+
+  for (const cert of certificatesData) {
     const card = document.createElement('div');
     card.className = 'certificate-card';
-    
-    // Tentukan thumbnail
-    let thumbnail;
+
+    let thumbnail = '';
+    let pageBadge = '';
+
     if (cert.type === 'images') {
-      thumbnail = cert.files[0]; // Halaman pertama
+      thumbnail = cert.files[0];
+      if (cert.files.length > 1) {
+        pageBadge = `<span class="cert-page-badge">${cert.files.length} Pages</span>`;
+      }
     } else if (cert.type === 'pdf') {
-      thumbnail = cert.thumbnail || 'assets/certificates/pdf-placeholder.png';
+      try {
+        const thumbDataUrl = await generatePdfThumbnail(cert.file);
+        thumbnail = thumbDataUrl;
+        pageBadge = `<span class="cert-page-badge">PDF</span>`;
+      } catch (e) {
+        console.warn('Thumbnail PDF gagal:', cert.file, e);
+        thumbnail = 'assets/certificates/pdf-placeholder.png';
+        pageBadge = `<span class="cert-page-badge">PDF</span>`;
+      }
     } else {
       thumbnail = cert.file;
     }
-    
-    // Hitung jumlah halaman untuk badge
-    let pageBadge = '';
-    if (cert.type === 'images' && cert.files.length > 1) {
-      pageBadge = `<span class="cert-page-badge">${cert.files.length} Pages</span>`;
-    } else if (cert.type === 'pdf' && cert.totalPages > 1) {
-      pageBadge = `<span class="cert-page-badge">${cert.totalPages} Pages</span>`;
-    }
-    
+
     card.innerHTML = `
       ${pageBadge}
-      <img src="${thumbnail}" alt="${cert.title}" onclick="openCertificateModal('${cert.id}')">
+      <img src="${thumbnail}" alt="${cert.title}" 
+           onclick="openCertificateModal('${cert.id}')"
+           onerror="this.src='assets/certificates/pdf-placeholder.png'">
       <p>${cert.title}</p>
     `;
-    
+
     grid.appendChild(card);
-  });
+  }
+
+  observeElements();
 }
 
+// ==================== GENERATE PDF THUMBNAIL ====================
+async function generatePdfThumbnail(pdfPath) {
+  const loadingTask = pdfjsLib.getDocument(pdfPath);
+  const pdf = await loadingTask.promise;
+  const page = await pdf.getPage(1);
+  
+  const viewport = page.getViewport({ scale: 0.5 });
+  const canvas = document.createElement('canvas');
+  const context = canvas.getContext('2d');
+  canvas.height = viewport.height;
+  canvas.width = viewport.width;
+  
+  await page.render({ canvasContext: context, viewport }).promise;
+  
+  return canvas.toDataURL('image/png');
+}
 /* ==================== OPEN CERTIFICATE MODAL ==================== */
 async function openCertificateModal(certId) {
   const cert = certificatesData.find(c => c.id === certId);
@@ -832,6 +855,9 @@ function closeCertificateModal(event) {
 }
 
 /* ==================== INIT ==================== */
-document.addEventListener('DOMContentLoaded', () => {
-  renderCertificates();
+document.addEventListener('DOMContentLoaded', async () => {
+  renderProjects();
+  await renderCertificates();  // ← Tambahkan "await"
+  observeElements();
+  // ...
 });
