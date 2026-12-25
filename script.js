@@ -639,7 +639,7 @@ const certificatesData = [
     id: "juara-pertama-kategori-aplikasi",
     title: "Sertifikat Juara Pertama Kategori Aplikasi",
     issuer: " Politeknik Negeri Jember PSDKU Kab. Nganjuk",
-    file: "sertifikat19.jpg",
+    file: "sertifikat19.pdf",
     type: "pdf",
     totalPages: 1
   },
@@ -647,7 +647,7 @@ const certificatesData = [
     id: "Rekognisi P3M",
     title: "Sertifikat Rekognisi P3M",
     issuer: " Politeknik Negeri Jember (Unit P3M)",
-    file: "sertifikat20.jpg",
+    file: "sertifikat20.pdf",
     type: "pdf",
     totalPages: 1
   },
@@ -655,7 +655,7 @@ const certificatesData = [
     id: " Surat Pencatatan Ciptaan (HKI)",
     title: "Sertifikat Surat Pencatatan Ciptaan (HKI)",
     issuer:"Kementerian Hukum Republik Indonesia (DJKI — Direktorat Jenderal Kekayaan Intelektual)",
-    file: "sertifikat21.jpg",
+    file: "sertifikat21.pdf",
     type: "pdf",
     totalPages: 2
   }
