@@ -220,7 +220,7 @@ const projectsData = [
     ],
     technologies: ["Figma", "Wireframing", "User Research", "Design System"],
     documentation: [
-    { src: "Timfamlybook.jpeg", caption: "Tim PBL Famly Book" }
+    { src: "Timekonter.jpeg", caption: "Tim PBL E-Konter" }
     ],
     links: {
       showcase: "https://pameran-jti.polije.ac.id/product/239/e-konter",
