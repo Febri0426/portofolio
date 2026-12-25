@@ -396,6 +396,8 @@ function openProjectDetail(index) {
 
   document.getElementById('projectTech').innerHTML =
     project.technologies.map(t => `<span class="tag">${t}</span>`).join('');
+    
+  renderGallery(project.documentation, 'projectDocs', 'projectDocsSection');
 
   const linksContainer = document.getElementById('projectLinks');
   const linksSection = document.getElementById('projectLinksSection');
@@ -414,7 +416,7 @@ function openProjectDetail(index) {
     linksContainer.innerHTML += `<a href="${project.links.github}" target="_blank" rel="noopener noreferrer" class="btn-github-link"><i class="fab fa-github"></i> View on GitHub ↗</a>`;
   }
   if (project.links.figma) {
-  linksContainer.innerHTML += `<a href="${project.links.figma}" target="_blank" rel="noopener noreferrer" class="btn-figma"><i class="fab fa-figma"></i> Figma Prototype ↗</a>`;
+  linksContainer.innerHTML += `<a href="${project.links.figma}" target="_blank" rel="noopener noreferrer" class="btn-figma"><i class="fab fa-figma"></i> Design Figma ↗</a>`;
   }
 
   linksSection.style.display = Object.keys(project.links).length > 0 ? 'block' : 'none';
