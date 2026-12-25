@@ -502,4 +502,337 @@ document.addEventListener('mousemove', (e) => {
     const y = (mouseY - 0.5) * speed;
     star.style.transform = `translate(${x}px, ${y}px)`;
   });
+
+  /* ==================== CERTIFICATES DATA ==================== */
+const certificatesData = [
+  {
+    id: "uiux-fundamental",
+    title: "UI/UX Design Fundamental",
+    issuer: "Dicoding Indonesia",
+    file: "sertifikat1.jpg",
+    type: "image"
+  },
+  {
+    id: "design-system",
+    title: "Design System in UI Design",
+    issuer: "Dicoding Indonesia",
+    file: "sertifikat2.jpg",
+    type: "image"
+  },
+  {
+    id: "wireframing",
+    title: "Wireframing in UI/UX Design",
+    issuer: "Dicoding Indonesia",
+    file: "sertifikat3.jpg",
+    type: "image"
+  },
+  {
+    id: "dev-lifecycle",
+    title: "Development Lifecycle to Coding Basic",
+    issuer: "Dicoding Indonesia",
+    file: "sertifikat4.jpg",
+    type: "image"
+  },
+  {
+    id: "flutter-api",
+    title: "Clean State & Clean Code: Flutter API Consumption",
+    issuer: "Dicoding Indonesia",
+    file: "sertifikat5.jpg",
+    type: "image"
+  },
+  {
+    id: "flutter-webinar",
+    title: "Flutter General Lecture Webinar",
+    issuer: "Dicoding Indonesia",
+    file: "sertifikat6.jpg",
+    type: "image"
+  },
+  {
+    id: "uiux-bootcamp",
+    title: "1st Place UI/UX Bootcamp: Interactive Thinking",
+    issuer: "Bootcamp",
+    file: "sertifikat7.jpg",
+    type: "image"
+  },
+  {
+    id: "uiux-study-club",
+    title: "UI/UX Study Club Participant",
+    issuer: "Study Club",
+    file: "sertifikat8.jpg",
+    type: "image"
+  },
+  {
+    id: "qa-online",
+    title: "Quality Assurance: Testing Before Launch",
+    issuer: "Online Event",
+    file: "sertifikat9.jpg",
+    type: "image"
+  },
+  {
+    id: "ngfw-sme",
+    title: "Stop Ancaman Siber Sebelum Terjadi: Solusi NGFW untuk SME",
+    issuer: "Webinar",
+    file: "sertifikat10.jpg",
+    type: "image"
+  },
+  {
+    id: "ept",
+    title: "Certificate English Proficiency Test (EPT)",
+    issuer: "Politeknik Negeri Jember",
+    file: "sertifikat11.jpg",
+    type: "image"
+  },
+  {
+    id: "nganjukdev",
+    title: "Peserta Kegiatan Grand Launching NganjukDev",
+    issuer: "NganjukDev",
+    file: "sertifikat12.jpg",
+    type: "image"
+  },
+  {
+    id: "esp32-wokwi",
+    title: "Pelatihan ESP32 Berbasis Wokwi",
+    issuer: "Circuicraft",
+    file: "sertifikat13.jpg",
+    type: "image"
+  },
+  {
+    id: "arduino-wokwi",
+    title: "Belajar Arduino & Wokwi dari Nol Sampai Bisa",
+    issuer: "Circuicraft",
+    file: "sertifikat14.jpg",
+    type: "image"
+  },
+  // ✅ SERTIFIKAT 2 HALAMAN GAMBAR (JPG)
+  {
+    id: "belajar-dasar-ai",
+    title: "Belajar Dasar AI",
+    issuer: "Dicoding Indonesia",
+    files: ["sertifikat15h1.jpg", "sertifikat15h2.jpg"],
+    type: "images",
+    totalPages: 2
+  },
+  //SERTIFIKAT PDF MULTI-HALAMAN (contoh, hapus jika tidak ada)
+  {
+    id: "memulai-pemrograman-dengan-python",
+    title: "Memulai Pemrograman dengan Python",
+    issuer: "Dicoding Indonesia",
+    file: "sertifikat16.pdf",
+    type: "pdf",
+    totalPages: 3
+  },
+  {
+    id: "hmj-ti",
+    title: "Sertifikat HMJ TI 2024-2025",
+    issuer: "HMJ TI Politeknik Negeri Jember",
+    file: "sertifikat17.jpg",
+    type: "image"
+  },
+  {
+    id: "panitia-pra-pkkmb",
+    title: "Sertifikat Panitia Pra PKKMB 2025",
+    issuer: "BEM Politeknik Negeri Jember",
+    file: "sertifikat18.jpg",
+    type: "image"
+  },
+  {
+    id: "juara-pertama-kategori-aplikasi",
+    title: "Sertifikat Juara Pertama Kategori Aplikasi",
+    issuer: " Politeknik Negeri Jember PSDKU Kab. Nganjuk",
+    file: "sertifikat19.jpg",
+    type: "pdf",
+    totalPages: 1
+  },
+  {
+    id: "Rekognisi P3M",
+    title: "Sertifikat Rekognisi P3M",
+    issuer: " Politeknik Negeri Jember (Unit P3M)",
+    file: "sertifikat20.jpg",
+    type: "pdf",
+    totalPages: 1
+  },
+  {
+    id: " Surat Pencatatan Ciptaan (HKI)",
+    title: "Sertifikat Surat Pencatatan Ciptaan (HKI)",
+    issuer:"Kementerian Hukum Republik Indonesia (DJKI — Direktorat Jenderal Kekayaan Intelektual)",
+    file: "sertifikat21.jpg",
+    type: "pdf",
+    totalPages: 2
+  }
+];
+
+/* ==================== RENDER CERTIFICATES GRID ==================== */
+function renderCertificates() {
+  const grid = document.getElementById('certificatesGrid');
+  if (!grid) return;
+  
+  grid.innerHTML = '';
+  
+  certificatesData.forEach(cert => {
+    const card = document.createElement('div');
+    card.className = 'certificate-card';
+    
+    // Tentukan thumbnail
+    let thumbnail;
+    if (cert.type === 'images') {
+      thumbnail = cert.files[0]; // Halaman pertama
+    } else if (cert.type === 'pdf') {
+      thumbnail = cert.thumbnail || 'assets/certificates/pdf-placeholder.png';
+    } else {
+      thumbnail = cert.file;
+    }
+    
+    // Hitung jumlah halaman untuk badge
+    let pageBadge = '';
+    if (cert.type === 'images' && cert.files.length > 1) {
+      pageBadge = `<span class="cert-page-badge">${cert.files.length} Pages</span>`;
+    } else if (cert.type === 'pdf' && cert.totalPages > 1) {
+      pageBadge = `<span class="cert-page-badge">${cert.totalPages} Pages</span>`;
+    }
+    
+    card.innerHTML = `
+      ${pageBadge}
+      <img src="${thumbnail}" alt="${cert.title}" onclick="openCertificateModal('${cert.id}')">
+      <p>${cert.title}</p>
+    `;
+    
+    grid.appendChild(card);
+  });
+}
+
+/* ==================== OPEN CERTIFICATE MODAL ==================== */
+async function openCertificateModal(certId) {
+  const cert = certificatesData.find(c => c.id === certId);
+  if (!cert) return;
+  
+  const modal = document.getElementById('certificateModal');
+  const body = document.getElementById('certificateModalBody');
+  const titleEl = document.getElementById('certModalTitle');
+  const issuerEl = document.getElementById('certModalIssuer');
+  const openBtn = document.getElementById('certOpenOriginal');
+  
+  titleEl.textContent = cert.title;
+  issuerEl.textContent = cert.issuer;
+  
+  // Set tombol "Buka File Asli"
+  if (cert.type === 'images') {
+    openBtn.href = cert.files[0];
+  } else {
+    openBtn.href = cert.file;
+  }
+  
+  body.innerHTML = `
+    <div class="cert-loading">
+      <div class="spinner"></div>
+      <p>Memuat sertifikat...</p>
+    </div>
+  `;
+  
+  modal.classList.add('active');
+  document.body.style.overflow = 'hidden';
+  
+  try {
+    if (cert.type === 'pdf') {
+      await renderPdfToModal(cert.file, body);
+    } else if (cert.type === 'images') {
+      renderMultipleImagesToModal(cert.files, body);
+    } else {
+      renderSingleImageToModal(cert.file, body);
+    }
+  } catch (error) {
+    console.error('Error loading certificate:', error);
+    body.innerHTML = `
+      <div class="cert-error">
+        <i class="fas fa-exclamation-triangle" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+        <p>Gagal memuat sertifikat. Silakan coba buka file asli.</p>
+      </div>
+    `;
+  }
+}
+
+/* ==================== RENDER PDF (MULTI-HALAMAN) ==================== */
+async function renderPdfToModal(pdfPath, container) {
+  const loadingTask = pdfjsLib.getDocument(pdfPath);
+  const pdf = await loadingTask.promise;
+  const numPages = pdf.numPages;
+  
+  container.innerHTML = '';
+  
+  for (let pageNum = 1; pageNum <= numPages; pageNum++) {
+    const page = await pdf.getPage(pageNum);
+    const viewport = page.getViewport({ scale: 1.5 });
+    
+    const pageContainer = document.createElement('div');
+    pageContainer.className = 'pdf-page-container';
+    
+    const canvas = document.createElement('canvas');
+    const context = canvas.getContext('2d');
+    canvas.height = viewport.height;
+    canvas.width = viewport.width;
+    
+    await page.render({ canvasContext: context, viewport }).promise;
+    
+    const label = document.createElement('span');
+    label.className = 'pdf-page-label';
+    label.textContent = `Halaman ${pageNum} / ${numPages}`;
+    
+    pageContainer.appendChild(canvas);
+    pageContainer.appendChild(label);
+    container.appendChild(pageContainer);
+  }
+}
+
+/* ==================== RENDER BEBERAPA GAMBAR (JPG MULTI) ==================== */
+function renderMultipleImagesToModal(files, container) {
+  container.innerHTML = '';
+  
+  files.forEach((src, index) => {
+    const imgContainer = document.createElement('div');
+    imgContainer.className = 'pdf-page-container';
+    
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = `Halaman ${index + 1}`;
+    
+    const label = document.createElement('span');
+    label.className = 'pdf-page-label';
+    label.textContent = `Halaman ${index + 1} / ${files.length}`;
+    
+    imgContainer.appendChild(img);
+    imgContainer.appendChild(label);
+    container.appendChild(imgContainer);
+  });
+}
+
+/* ==================== RENDER 1 GAMBAR SAJA ==================== */
+function renderSingleImageToModal(src, container) {
+  container.innerHTML = '';
+  
+  const imgContainer = document.createElement('div');
+  imgContainer.className = 'cert-image-container';
+  
+  const img = document.createElement('img');
+  img.src = src;
+  img.alt = 'Certificate';
+  
+  imgContainer.appendChild(img);
+  container.appendChild(imgContainer);
+}
+
+/* ==================== CLOSE CERTIFICATE MODAL ==================== */
+function closeCertificateModal(event) {
+  if (!event || event.target.id === 'certificateModal' || event.target.classList.contains('modal-close')) {
+    document.getElementById('certificateModal').classList.remove('active');
+    document.body.style.overflow = 'auto';
+    
+    setTimeout(() => {
+      document.getElementById('certificateModalBody').innerHTML = '';
+    }, 300);
+  }
+}
+
+/* ==================== INIT ==================== */
+document.addEventListener('DOMContentLoaded', () => {
+  renderCertificates();
+});
 });

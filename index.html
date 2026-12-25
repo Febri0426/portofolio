@@ -7,6 +7,12 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <!-- PDF.js Library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+  // Set worker untuk PDF.js
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+</script>
 </head>
 <body>
 
@@ -279,78 +285,34 @@
   </section>
 
   <!-- CERTIFICATES SECTION -->
-  <section class="section" id="sertifikat">
-    <div class="container">
-      <h2 class="section-title">Certificates</h2>
-      <div class="certificates-grid">
-        <div class="certificate-card">
-          <img src="sertifikat1.jpg" alt="UI/UX Design Fundamental" onclick="openModal(this)">
-          <p>UI/UX Design Fundamental</p>
-        </div>
-        <div class="certificate-card">
-          <img src="sertifikat2.jpg" alt="Design System in UI Design" onclick="openModal(this)">
-          <p>Design System in UI Design</p>
-        </div>
-        <div class="certificate-card">
-          <img src="sertifikat3.jpg" alt="Wireframing in UI/UX Design" onclick="openModal(this)">
-          <p>Wireframing in UI/UX Design</p>
-        </div>
-        <div class="certificate-card">
-          <img src="sertifikat4.jpg" alt="Development Lifecycle to Coding Basic" onclick="openModal(this)">
-          <p>Development Lifecycle to Coding Basic</p>
-        </div>
-        <div class="certificate-card">
-          <img src="sertifikat5.jpg" alt="Clean State & Clean Code: Flutter API Consumption" onclick="openModal(this)">
-          <p>Clean State & Clean Code: Flutter API Consumption</p>
-        </div>
-        <div class="certificate-card">
-          <img src="sertifikat6.jpg" alt="Flutter General Lecture Webinar" onclick="openModal(this)">
-          <p>Flutter General Lecture Webinar</p>
-        </div>
-        <div class="certificate-card">
-          <img src="sertifikat7.jpg" alt="1st Place UI/UX Bootcamp" onclick="openModal(this)">
-          <p>1st Place UI/UX Bootcamp: Interactive Thinking</p>
-        </div>
-        <div class="certificate-card">
-          <img src="sertifikat8.jpg" alt="UI/UX Study Club Participant" onclick="openModal(this)">
-          <p>UI/UX Study Club Participant</p>
-        </div>
-        <div class="certificate-card">
-          <img src="sertifikat9.jpg" alt="Quality Assurance Online Event" onclick="openModal(this)">
-          <p>Quality Assurance: Testing Before Launch</p>
-        </div>
-        <div class="certificate-card">
-          <img src="sertifikat10.jpg" alt="Stop Ancaman Siber Sebelum Terjadi : Solusi NGFW untuk Small Medium Enterprise" onclick="openModal(this)">
-          <p>Stop Ancaman Siber Sebelum Terjadi : Solusi NGFW untuk Small Medium Enterprise</p>
-        </div>
-        <div class="certificate-card">
-          <img src="sertifikat11.jpg" alt=" CERTIFICATE ENGLISH PROFICIENCY TEST (EPT)" onclick="openModal(this)">
-          <p>CERTIFICATE ENGLISH PROFICIENCY TEST (EPT)</p>
-        </div>
-        <div class="certificate-card">
-          <img src="sertifikat12.jpg" alt="Peserta Kegiatan Grand Launching NganjukDev" onclick="openModal(this)">
-          <p>Peserta Kegiatan Grand Launching NganjukDev</p>
-        </div>
-        <div class="certificate-card">
-          <img src="sertifikat13.jpg" alt="Pelatihan ESP32 Berbasis Wokwi" onclick="openModal(this)">
-          <p>Pelatihan ESP32 Berbasis Wokwi</p>
-        </div>
-        <div class="certificate-card">
-          <img src="sertifikat14.jpg" alt="Belajar Arduino & Wokwi dari Nol Sampai Bisa" onclick="openModal(this)">
-          <p>Belajar Arduino & Wokwi dari Nol Sampai Bisa</p>
-        </div>
-        <div class="certificate-card">
-          <div class="certificate-card" data-images='["sertifikat15h1.jpg", "sertifikat15h2.jpg"]' onclick="openModalWithMultipleImages(this)">
-            <img src="sertifikat15h1.jpg" alt="Belajar Dasar AI" onclick="openModal(this)">
-          <p>Belajar Dasar AI</p>
-        </div>
-        <div class="certificate-card">
-          <img src="sertifikat17.jpg" alt="Sertifikat HMJ TI 2024-2025" onclick="openModal(this)">
-          <p>Sertifikat HMJ TI 2024-2025</p>
-        </div>
+<section class="section" id="sertifikat">
+  <div class="container">
+    <h2 class="section-title">Certificates</h2>
+    <p class="section-description">
+      My professional certifications and achievements.
+    </p>
+    <div class="certificates-grid" id="certificatesGrid"></div>
+  </div>
+</section>
+
+<!-- CERTIFICATE MODAL (PDF + Image) -->
+<div id="certificateModal" class="modal certificate-modal" onclick="closeCertificateModal(event)">
+  <div class="certificate-modal-wrapper" onclick="event.stopPropagation()">
+    <div class="certificate-modal-header">
+      <div class="certificate-modal-title">
+        <h3 id="certModalTitle">Certificate Title</h3>
+        <p id="certModalIssuer">Issuer</p>
+      </div>
+      <div class="certificate-modal-actions">
+        <a href="#" id="certOpenOriginal" target="_blank" rel="noopener noreferrer" class="btn-open-pdf">
+          <i class="fas fa-external-link-alt"></i> Buka File Asli ↗
+        </a>
+        <button class="modal-close" onclick="closeCertificateModal()">&times;</button>
       </div>
     </div>
-  </section>
+    <div class="certificate-modal-body" id="certificateModalBody"></div>
+  </div>
+</div>
 
   <!-- CONTACT SECTION -->
   <section class="section contact" id="kontak">
