@@ -782,7 +782,14 @@ const certificatesData = [
     file: "sertifikat21.pdf",
     type: "pdf",
     totalPages: 2
-  }
+  },
+  {
+  id: "study-club-inkubasi-2026",
+  title: "Peserta Study Club & Inkubasi Lomba IT 2026",
+  issuer: "Politeknik Negeri Jember (PSDKU Nganjuk) — JTI / IMN",
+  file: "sertifikat22.jpg",
+  type: "image"
+},
 ];
 
 // ==================== RENDER CERTIFICATES (AUTO-THUMBNAIL PDF) ====================
