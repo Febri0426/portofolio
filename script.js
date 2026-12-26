@@ -366,7 +366,7 @@ const projectsData = [
   { src: "login.png", caption: "Login" },
   { src: "dashboard.png", caption: "Dashboard & Filter Kategori" },
   { src: "katalog.png", caption: "Katalog Kuliner Nganjuk" },
-  { src: "detail.png", caption: "Detail Produk + Cek Lokasi" }
+  { src: "detail.png", caption: "Detail Produk" }
 ],
   links: {
     figma: "https://www.figma.com/design/4S3RF5mG6tWCUimVrCJbjL/Untitled?node-id=16-9&t=edBilrcfOKYDNAi6-1"
@@ -505,6 +505,7 @@ function openProjectDetail(index) {
     project.technologies.map(t => `<span class="tag">${t}</span>`).join('');
 
   renderGallery(project.documentation, 'projectDocs', 'projectDocsSection');
+  renderGallery(project.screenshots, 'projectScreenshots', 'projectScreenshotsSection');
 
   const linksContainer = document.getElementById('projectLinks');
   const linksSection = document.getElementById('projectLinksSection');
