@@ -486,11 +486,6 @@ function closeImageLightbox() {
   if (lightbox) lightbox.remove();
 }
 
-<div class="modal-section" id="projectScreenshotsSection">
-  <h3><i class="fas fa-palette"></i> Design & Prototype</h3>
-  <div class="project-gallery" id="projectScreenshots"></div>
-</div>
-
 // ==================== OPEN PROJECT DETAIL MODAL ====================
 function openProjectDetail(index) {
   const project = projectsData[index];
@@ -510,7 +505,6 @@ function openProjectDetail(index) {
     project.technologies.map(t => `<span class="tag">${t}</span>`).join('');
 
   renderGallery(project.documentation, 'projectDocs', 'projectDocsSection');
-  renderGallery(project.screenshots, 'projectScreenshots', 'projectScreenshotsSection');
 
   const linksContainer = document.getElementById('projectLinks');
   const linksSection = document.getElementById('projectLinksSection');
@@ -537,7 +531,6 @@ function openProjectDetail(index) {
   if (project.links.Figma) {
   linksContainer.innerHTML += `<a href="${project.links.Figma}" target="_blank" rel="noopener noreferrer" class="btn-figma"><i class="fab fa-figma"></i> Figma Design ↗</a>`;
   }
-
 
   linksSection.style.display = Object.keys(project.links).length > 0 ? 'block' : 'none';
 
