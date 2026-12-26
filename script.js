@@ -787,7 +787,7 @@ const certificatesData = [
   id: "study-club-inkubasi-2026",
   title: "Peserta Study Club & Inkubasi Lomba IT 2026",
   issuer: "Politeknik Negeri Jember (PSDKU Nganjuk) — JTI / IMN",
-  file: "sertifikat22.jpg",
+  file: "sertifikat22.jpeg",
   type: "image"
 },
 ];
