@@ -246,7 +246,9 @@ const projectsData = [
       "Melakukan User Acceptance Testing (UAT)"
     ],
     technologies: ["Manual Testing", "Bug Tracking", "Test Cases", "QA"],
-    links: {}
+    links: {
+    drive: "https://drive.google.com/drive/folders/1cf1HI6oJXPuDhol99zgYyyE1g__F4Imi?usp=sharing"  
+  }
   },
   {
     id: 4,
@@ -531,6 +533,9 @@ function openProjectDetail(index) {
   }
   if (project.links.Figma) {
   linksContainer.innerHTML += `<a href="${project.links.Figma}" target="_blank" rel="noopener noreferrer" class="btn-figma"><i class="fab fa-figma"></i> Figma Design ↗</a>`;
+  }
+  if (project.links.drive) {
+  linksContainer.innerHTML += `<a href="${project.links.drive}" target="_blank" rel="noopener noreferrer" class="btn-drive"><i class="fab fa-google-drive"></i> Bukti Dokumentasi ↗</a>`;
   }
 
   linksSection.style.display = Object.keys(project.links).length > 0 ? 'block' : 'none';
