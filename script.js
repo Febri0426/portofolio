@@ -290,13 +290,12 @@ const projectsData = [
     tags: ["Web System", "Posyandu", "Community Service"],
     overview: "SIP (Sistem Informasi Posyandu) adalah pengembangan lanjutan dari posCare yang diimplementasikan dalam kegiatan pengabdian masyarakat bersama dosen. Sistem ini digunakan untuk layanan Posyandu, termasuk Posyandu Desa Bagor Wetan, dengan fitur yang lebih lengkap dan siap pakai di lapangan.",
     responsibilities: [
-      "Pengembangan fitur berbasis kebutuhan lapangan",
+      "Mengembangkan dan menyesuaikan fitur sistem berdasarkan kebutuhan alur Posyandu di lapangan.",
       "Implementasi sistem informasi posyandu",
       "Kolaborasi dengan dosen dan masyarakat",
-      "Testing dan deployment sistem",
       "Dokumentasi dan pelatihan pengguna"
     ],
-    technologies: ["Web Development", "UI/UX Design", "Database", "Community Service"],
+    technologies: ["Web Development", "UI Styling / Frontend", "Database", "Community Service"],
     documentation: [
     { src: "Timpengmas.jpeg", caption: "Tim Pengabdian Masyarakat" }
     ],
@@ -494,14 +493,14 @@ function openProjectDetail(index) {
     linksContainer.innerHTML += `<a href="${project.links.github}" target="_blank" rel="noopener noreferrer" class="btn-github-link"><i class="fab fa-github"></i> View on GitHub ↗</a>`;
   }
   if (project.links.figma) {
-  linksContainer.innerHTML += `<a href="${project.links.figma}" target="_blank" rel="noopener noreferrer" class="btn-figma"><i class="fab fa-figma"></i> Design Figma ↗</a>`;
+  linksContainer.innerHTML += `<a href="${project.links.figma}" target="_blank" rel="noopener noreferrer" class="btn-figma"><i class="fab fa-figma"></i> Figma Design ↗</a>`;
   }
   if (project.links.Canva) {
   linksContainer.innerHTML += `<a href="${project.links.Canva}" target="_blank" rel="noopener noreferrer" class="btn-canva"><i class="fas fa-palette"></i> Canva Design ↗</a>`;
-}
-if (project.links.Figma) {
-  linksContainer.innerHTML += `<a href="${project.links.Figma}" target="_blank" rel="noopener noreferrer" class="btn-figma"><i class="fab fa-figma"></i> Figma Prototype ↗</a>`;
-}
+  }
+  if (project.links.Figma) {
+  linksContainer.innerHTML += `<a href="${project.links.Figma}" target="_blank" rel="noopener noreferrer" class="btn-figma"><i class="fab fa-figma"></i> Figma Design ↗</a>`;
+  }
 
   linksSection.style.display = Object.keys(project.links).length > 0 ? 'block' : 'none';
 
