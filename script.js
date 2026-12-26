@@ -341,7 +341,37 @@ const projectsData = [
     links: {
       github: "https://github.com/elsa127/rise"
     }
+  },
+  {
+  id: 8,
+  name: "SokoNganjuk",
+  subtitle: "(UMKM Local Guide)",
+  category: "uiux",
+  role: "UI/UX Designer",
+  context: "UI/UX Design Competition",
+  icon: "fa-store",
+  shortDesc: "Merancang aplikasi katalog & rekomendasi UMKM lokal Kabupaten Nganjuk (kuliner, minuman, fashion, hiburan) dengan fitur lokasi dan kontak penjual.",
+  tags: ["Figma", "UI Design", "Mobile Design", "Prototyping", "UMKM"],
+  overview: "SokoNganjuk adalah aplikasi mobile yang dirancang sebagai panduan UMKM lokal Kabupaten Nganjuk, membantu pengguna menemukan rekomendasi kuliner, minuman, pakaian. Project ini dikerjakan secara tim untuk kompetisi UI/UX, dengan fokus pada pengalaman browsing katalog yang intuitif — lengkap dengan pencarian, filter kategori, detail lokasi, dan kontak langsung ke penjual.",
+  responsibilities: [
+    "Melakukan riset kebutuhan pengguna dan analisis UMKM lokal Nganjuk",
+    "Merancang user flow autentikasi (login, social login, reset password, verifikasi OTP)",
+    "Membuat dashboard dengan search bar, filter kategori, dan rekomendasi produk",
+    "Mendesain halaman katalog makanan & minuman dengan info detail (alamat, jam buka, telepon)",
+    "Merancang halaman detail produk dengan CTA 'Cek Lokasi' dan 'Hubungi Penjual'",
+    "Membangun design system (komponen, varian, auto layout) agar tampilan konsisten",
+  ],
+  technologies: ["Figma", "Auto Layout", "Components", "Variants", "Prototyping"],
+  screenshots: [,
+  { src: "login.png", caption: "Login" },
+  { src: "dashboard.png", caption: "Dashboard & Filter Kategori" },
+  { src: "katalog.png", caption: "Katalog Kuliner Nganjuk" },
+  { src: "detail.png", caption: "Detail Produk + Cek Lokasi" }
+],
+  links: {
+    figma: "https://www.figma.com/design/4S3RF5mG6tWCUimVrCJbjL/Untitled?node-id=16-9&t=edBilrcfOKYDNAi6-1"
   }
+},
 ];
 
 // ==================== RENDER PROJECTS ====================
